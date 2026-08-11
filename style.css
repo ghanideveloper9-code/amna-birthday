@@ -1,0 +1,2312 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #0d0713;
+    color: white;
+    overflow-x: hidden;
+}
+
+
+
+/* =========================================
+   BEAUTIFUL BIRTHDAY LOADER
+========================================= */
+
+.loader {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(circle at center,
+            rgba(255, 55, 115, 0.13),
+            transparent 30%),
+        #09050d;
+
+    z-index: 9999;
+
+    overflow: hidden;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+
+/* Loader disappears */
+
+.loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   BACKGROUND HEARTS
+========================================= */
+
+.loader-bg-heart {
+    position: absolute;
+
+    color: #ff477e;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    animation:
+        loaderFloatingHeart 5s ease-in-out infinite;
+}
+
+.heart-one {
+    left: 12%;
+    top: 25%;
+
+    font-size: 25px;
+
+    animation-delay: 0.5s;
+}
+
+.heart-two {
+    right: 15%;
+    top: 18%;
+
+    font-size: 18px;
+
+    animation-delay: 1.5s;
+}
+
+.heart-three {
+    left: 20%;
+    bottom: 20%;
+
+    font-size: 16px;
+
+    animation-delay: 2s;
+}
+
+.heart-four {
+    right: 22%;
+    bottom: 25%;
+
+    font-size: 28px;
+
+    animation-delay: 3s;
+}
+
+
+/* =========================================
+   LOADER CONTENT
+========================================= */
+
+.loader-content {
+    position: relative;
+
+    z-index: 5;
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* =========================================
+   HEART RING
+========================================= */
+
+.loader-ring {
+    position: relative;
+
+    width: 125px;
+    height: 125px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 95, 140, 0.25);
+
+    animation: loaderRingPulse 2s ease-in-out infinite;
+}
+
+
+/* Outer ring */
+
+.loader-ring::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -12px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 95, 140, 0.12);
+
+    animation:
+        loaderRotate 7s linear infinite;
+}
+
+
+/* Dotted ring */
+
+.loader-ring::after {
+    content: "";
+
+    position: absolute;
+
+    inset: -25px;
+
+    border-radius: 50%;
+
+    border: 1px dashed rgba(255, 95, 140, 0.08);
+
+    animation:
+        loaderRotateReverse 12s linear infinite;
+}
+
+
+/* =========================================
+   MAIN HEART
+========================================= */
+
+.loader-heart {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ff4f81;
+
+    font-size: 65px;
+
+    text-shadow:
+        0 0 15px rgba(255, 60, 120, 0.7),
+        0 0 40px rgba(255, 60, 120, 0.4);
+
+    animation:
+        loaderHeartbeat 1.3s ease-in-out infinite;
+}
+
+
+/* =========================================
+   SMALL TEXT
+========================================= */
+
+.loader-small {
+    margin-top: 45px;
+
+    color: #ff7098;
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    font-weight: 500;
+}
+
+
+/* =========================================
+   AMNA
+========================================= */
+
+.loader-content h1 {
+    margin-top: 8px;
+
+    font-family: "Dancing Script", cursive;
+
+    font-size: 70px;
+
+    line-height: 1;
+
+    font-weight: 600;
+
+    color: white;
+
+    text-shadow:
+        0 0 25px rgba(255, 255, 255, 0.08);
+}
+
+.loader-content h1 span {
+    color: #ff4f81;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 25px;
+
+    display: inline-block;
+
+    vertical-align: middle;
+
+    margin-left: 5px;
+
+    animation:
+        loaderHeartbeat 1.3s ease-in-out infinite;
+}
+
+
+/* =========================================
+   LOADING LINE
+========================================= */
+
+.loader-line {
+    width: 180px;
+    height: 2px;
+
+    margin-top: 25px;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.loader-line span {
+    display: block;
+
+    width: 60px;
+    height: 100%;
+
+    background: linear-gradient(90deg,
+            transparent,
+            #ff4f81,
+            transparent);
+
+    animation:
+        loadingLine 1.5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.loader-message {
+    margin-top: 20px;
+
+    color: #817783;
+
+    font-size: 11px;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================
+   LOADING DOTS
+========================================= */
+
+.loader-dots {
+    display: flex;
+
+    gap: 7px;
+
+    margin-top: 18px;
+}
+
+.loader-dots span {
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #ff5a87;
+
+    animation:
+        loaderDots 1.2s ease-in-out infinite;
+}
+
+.loader-dots span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.loader-dots span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes loaderHeartbeat {
+
+    0% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.12);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.08);
+    }
+
+    60%,
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+@keyframes loaderRingPulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 rgba(255, 70, 120, 0);
+    }
+
+    50% {
+        box-shadow:
+            0 0 45px rgba(255, 70, 120, 0.12);
+    }
+}
+
+
+@keyframes loaderRotate {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+@keyframes loaderRotateReverse {
+
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+
+@keyframes loadingLine {
+
+    0% {
+        transform: translateX(-80px);
+    }
+
+    100% {
+        transform: translateX(200px);
+    }
+}
+
+
+@keyframes loaderDots {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.35;
+    }
+
+    30% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+
+@keyframes loaderFloatingHeart {
+
+    0% {
+        transform:
+            translateY(30px) scale(0.7) rotate(-10deg);
+
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 0.5;
+    }
+
+    70% {
+        opacity: 0.25;
+    }
+
+    100% {
+        transform:
+            translateY(-50px) scale(1.2) rotate(20deg);
+
+        opacity: 0;
+    }
+}
+
+
+
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    color: #ff4f81;
+    opacity: 0.5;
+    animation: floatHeart linear forwards;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    background: rgba(13, 7, 19, 0.7);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+    z-index: 100;
+}
+
+.logo {
+    font-family: "Dancing Script", cursive;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: #ff4f81;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a,
+.mobile-menu a {
+    text-decoration: none;
+    color: #ddd;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.mobile-menu a:hover {
+    color: #ff6f9c;
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+.mobile-menu {
+    display: none;
+
+    position: fixed;
+    top: 75px;
+    left: 0;
+    width: 100%;
+
+    padding: 20px;
+
+    background: rgba(13, 7, 19, 0.97);
+
+    z-index: 99;
+
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+}
+
+.mobile-menu.active {
+    display: flex;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+
+    background:
+        radial-gradient(circle at 50% 35%, rgba(255, 61, 120, 0.18), transparent 35%),
+        radial-gradient(circle at 20% 80%, rgba(170, 60, 255, 0.12), transparent 30%),
+        #0d0713;
+
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 57, 117, 0.07);
+    filter: blur(80px);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+
+    max-width: 850px;
+    padding: 100px 20px 50px;
+}
+
+.small-title {
+    color: #ff8fab;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: "Dancing Script", cursive;
+    font-size: clamp(70px, 11vw, 145px);
+    line-height: 0.9;
+
+    font-weight: 600;
+}
+
+.hero h1 span:first-of-type {
+    display: block;
+    color: #ff5d8a;
+
+    text-shadow:
+        0 0 20px rgba(255, 70, 120, 0.4),
+        0 0 60px rgba(255, 70, 120, 0.2);
+}
+
+.hero h1 .heart {
+    font-family: "Poppins", sans-serif;
+    font-size: 45px;
+    color: #ff477b;
+
+    display: inline-block;
+
+    animation: heartbeat 1.2s infinite;
+}
+
+.hero-date {
+    margin-top: 35px;
+
+    font-size: 18px;
+    color: #ffd0dc;
+    letter-spacing: 4px;
+}
+
+.hero-text {
+    margin-top: 25px;
+
+    color: #bcb2c2;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.main-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 35px;
+
+    padding: 15px 28px;
+
+    border-radius: 50px;
+
+    text-decoration: none;
+
+    color: white;
+    background: linear-gradient(135deg, #ff477e, #d82d65);
+
+    box-shadow: 0 15px 40px rgba(255, 50, 110, 0.25);
+
+    font-size: 13px;
+
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(255, 50, 110, 0.4);
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 30px;
+
+    color: #8f8594;
+
+    font-size: 11px;
+}
+
+.scroll-down div {
+    font-size: 25px;
+    animation: scrollBounce 1.5s infinite;
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+    position: relative;
+    padding: 110px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px;
+}
+
+.section-heading p {
+    color: #ff6f9c;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-family: "Dancing Script", cursive;
+    font-size: clamp(38px, 5vw, 60px);
+    font-weight: 600;
+}
+
+.section-heading h2 span {
+    color: #ff5d8a;
+}
+
+
+/* =========================
+   COUNTDOWN
+========================= */
+
+.countdown-section {
+    background: #120a19;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    width: 140px;
+    height: 140px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 102, 145, 0.25);
+
+    box-shadow: inset 0 0 30px rgba(255, 70, 120, 0.04);
+
+    transition: 0.3s;
+}
+
+.time-box:hover {
+    transform: translateY(-8px);
+    border-color: #ff5d8a;
+}
+
+.time-box span {
+    font-size: 45px;
+    font-weight: 600;
+    color: #ff6b96;
+}
+
+.time-box small {
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.countdown-note {
+    text-align: center;
+    margin-top: 35px;
+    color: #9d929f;
+    font-size: 13px;
+}
+
+
+/* =========================
+   LETTER
+========================= */
+
+.letter-section {
+    background:
+        radial-gradient(circle at center, rgba(255, 70, 120, 0.08), transparent 40%);
+}
+
+.letter-card {
+    max-width: 850px;
+    margin: auto;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 105, 145, 0.2);
+
+    border-radius: 30px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.3),
+        inset 0 0 50px rgba(255, 70, 120, 0.025);
+}
+
+.letter-top {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 20px 30px;
+
+    background: rgba(255, 70, 120, 0.08);
+
+    color: #ff8fab;
+
+    font-family: "Dancing Script", cursive;
+    font-size: 22px;
+}
+
+.letter-content {
+    padding: 55px 70px;
+
+    color: #c9c0cb;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.letter-content p {
+    margin-bottom: 20px;
+}
+
+.dear {
+    font-family: "Dancing Script", cursive;
+    font-size: 35px;
+    color: #ff7098;
+}
+
+.final-line {
+    color: #ffb1c5;
+    font-size: 16px;
+}
+
+.signature {
+    margin-top: 35px;
+
+    font-family: "Dancing Script", cursive;
+    font-size: 24px;
+
+    color: #ff8fab;
+}
+
+.signature span {
+    font-size: 20px;
+}
+
+
+/* =========================
+   SPECIAL
+========================= */
+
+.special-section {
+    background: #120a19;
+}
+
+.special-grid {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+.special-card {
+    padding: 35px 25px;
+
+    text-align: center;
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    transition: 0.4s;
+}
+
+.special-card:hover {
+    transform: translateY(-10px);
+
+    border-color: rgba(255, 90, 135, 0.4);
+
+    background: rgba(255, 80, 130, 0.06);
+}
+
+.special-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.special-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.special-card p {
+    color: #958c99;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   REASONS
+========================= */
+
+.reasons-grid {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+.reason {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 20px 22px;
+
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.03);
+
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    transition: 0.3s;
+}
+
+.reason:hover {
+    transform: translateX(5px);
+
+    border-color: rgba(255, 80, 130, 0.35);
+
+    background: rgba(255, 80, 130, 0.06);
+}
+
+.reason span {
+    color: #ff527f;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.reason p {
+    color: #b8afb9;
+    font-size: 12px;
+}
+
+
+/* =========================
+   GALLERY
+========================= */
+
+.memories-section {
+    background: #120a19;
+}
+
+.gallery-note {
+    text-align: center;
+    color: #8e8490;
+    font-size: 12px;
+    margin-top: -35px;
+    margin-bottom: 45px;
+}
+
+.gallery {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    grid-auto-rows: 250px;
+
+    gap: 15px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.gallery-item.large {
+    grid-row: span 2;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.6s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+
+    padding: 25px 20px;
+
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+
+    color: white;
+
+    font-family: "Dancing Script", cursive;
+    font-size: 22px;
+
+    transform: translateY(20px);
+    opacity: 0;
+
+    transition: 0.4s;
+}
+
+.gallery-item:hover .gallery-overlay {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+
+/* =========================
+   SURPRISE
+========================= */
+
+.surprise-section {
+    min-height: 70vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(circle, rgba(255, 50, 110, 0.12), transparent 45%),
+        #0d0713;
+}
+
+.surprise-box {
+    max-width: 700px;
+    text-align: center;
+}
+
+.gift {
+    font-size: 75px;
+    animation: floating 2s ease-in-out infinite;
+}
+
+.surprise-small {
+    color: #ff6d99;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+.surprise-box h2 {
+    font-family: "Dancing Script", cursive;
+    font-size: 65px;
+    margin: 15px 0;
+}
+
+.surprise-box h2 span {
+    color: #ff5d8a;
+}
+
+.surprise-box>p:not(.surprise-small) {
+    color: #9f96a2;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.surprise-btn {
+    margin-top: 30px;
+
+    border: none;
+
+    padding: 16px 30px;
+
+    border-radius: 50px;
+
+    background: linear-gradient(135deg, #ff477e, #d82d65);
+
+    color: white;
+
+    cursor: pointer;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+
+    box-shadow: 0 15px 40px rgba(255, 50, 110, 0.3);
+
+    transition: 0.3s;
+}
+
+.surprise-btn:hover {
+    transform: translateY(-5px) scale(1.03);
+}
+
+
+/* =========================
+   POPUP
+========================= */
+
+.popup {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    backdrop-filter: blur(10px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 1000;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.4s;
+}
+
+.popup.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.popup-content {
+    position: relative;
+
+    max-width: 550px;
+
+    padding: 55px 45px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+        radial-gradient(circle at top, rgba(255, 70, 120, 0.13), transparent 45%),
+        #170b20;
+
+    border: 1px solid rgba(255, 100, 145, 0.25);
+
+    transform: scale(0.7);
+    transition: 0.4s;
+}
+
+.popup.active .popup-content {
+    transform: scale(1);
+}
+
+.close-popup {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+
+    border: none;
+    background: none;
+
+    color: #aaa;
+
+    font-size: 30px;
+
+    cursor: pointer;
+}
+
+.popup-heart {
+    font-size: 60px;
+    animation: heartbeat 1.2s infinite;
+}
+
+.popup-content h2 {
+    margin-top: 20px;
+
+    font-family: "Dancing Script", cursive;
+    font-size: 55px;
+}
+
+.popup-content h2 span {
+    color: #ff5d8a;
+}
+
+.popup-content p {
+    margin-top: 20px;
+
+    color: #aaa0ab;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.popup-content .popup-final {
+    color: #ff9db8;
+}
+
+.big-heart {
+    margin-top: 25px;
+
+    font-size: 60px;
+    color: #ff4c80;
+
+    animation: heartbeat 1.1s infinite;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 60px 20px;
+
+    text-align: center;
+
+    background: #08040b;
+
+    color: #777;
+}
+
+.footer-heart {
+    color: #ff4f81;
+    font-size: 35px;
+
+    animation: heartbeat 1.2s infinite;
+}
+
+footer h3 {
+    font-family: "Dancing Script", cursive;
+    font-size: 28px;
+    color: #ff8fab;
+
+    margin-top: 15px;
+}
+
+footer p {
+    margin-top: 10px;
+    font-size: 11px;
+}
+
+.footer-line {
+    width: 60px;
+    height: 1px;
+
+    background: #ff527f;
+
+    margin: 25px auto;
+}
+
+footer small {
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes heartbeat {
+
+    0% {
+        transform: scale(1);
+    }
+
+    20% {
+        transform: scale(1.15);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+
+    60% {
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes floating {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes scrollBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+@keyframes floatHeart {
+
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+    }
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .special-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reasons-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-item.large {
+        grid-row: span 1;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    section {
+        padding: 80px 5%;
+    }
+
+    .hero h1 {
+        font-size: 75px;
+    }
+
+    .hero h1 .heart {
+        font-size: 30px;
+    }
+
+    .hero-date {
+        font-size: 14px;
+    }
+
+    .countdown {
+        gap: 10px;
+    }
+
+    .time-box {
+        width: 125px;
+        height: 125px;
+    }
+
+    .time-box span {
+        font-size: 35px;
+    }
+
+    .letter-content {
+        padding: 35px 25px;
+    }
+
+    .special-grid,
+    .reasons-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 250px;
+    }
+
+    .gallery-item.large {
+        grid-row: span 1;
+    }
+
+    .surprise-box h2 {
+        font-size: 48px;
+    }
+
+    .popup-content {
+        padding: 45px 25px;
+    }
+
+    .popup-content h2 {
+        font-size: 45px;
+    }
+
+}
+
+
+
+
+.video-item {
+    overflow: hidden;
+    position: relative;
+}
+
+.video-item video {
+    width: 100%;
+    height: 100%;
+    display: block;
+
+    object-fit: cover;
+}
+
+.video-item .gallery-overlay {
+    z-index: 2;
+}
+
+
+
+
+.video-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.video-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.video-play {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 70, 120, 0.85);
+
+    color: white;
+
+    font-size: 24px;
+
+    box-shadow: 0 0 30px rgba(255, 70, 120, 0.4);
+
+    pointer-events: none;
+
+    transition: 0.3s;
+}
+
+.video-item:hover .video-play {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+
+
+
+@media (max-width: 600px) {
+
+    /* Gallery ke boxes ke darmiyan proper space */
+    .gallery {
+        row-gap: 40px !important;
+    }
+
+}
+
+
+
+
+
+
+/* =========================
+   MOBILE VIDEO - FULL VIDEO
+========================= */
+
+@media (max-width: 600px) {
+
+    .video-item {
+        width: 100% !important;
+        height: 380px !important;
+        min-height: 0 !important;
+        overflow: hidden;
+        position: relative;
+        margin-bottom: 20px !important;
+    }
+
+    .video-item video {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+
+        display: block;
+
+        /* PURI VIDEO DIKHAYEGA */
+        object-fit: contain !important;
+
+        background: #09050d;
+    }
+
+    /* Play button center mein rahega */
+    .video-play {
+        position: absolute;
+
+        top: 50%;
+        left: 50%;
+
+        transform: translate(-50%, -50%);
+    }
+
+    .top{
+    position: relative;
+    top: 110px;
+}
+}
+
+
+
+
+
+
+/* =====================================
+   MESSAGE PHONE SECTION
+===================================== */
+
+.message-phone-section {
+    position: relative;
+
+    min-height: 100vh;
+
+    padding: 120px 20px 100px;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(255, 65, 120, 0.10),
+            transparent 35%
+        );
+
+    overflow: hidden;
+
+    text-align: center;
+}
+
+
+/* =====================================
+   HEADING
+===================================== */
+
+.message-heading {
+    max-width: 650px;
+
+    margin: 0 auto 70px;
+
+    opacity: 0;
+
+    transform: translateY(40px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.message-phone-section.show .message-heading {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+.message-tag {
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    color: #ff5a88;
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    font-weight: 600;
+}
+
+
+.message-heading h2 {
+    margin: 0;
+
+    color: white;
+
+    font-family: "Dancing Script", cursive;
+
+    font-size: clamp(45px, 6vw, 75px);
+
+    line-height: 1.1;
+
+    font-weight: 600;
+}
+
+.message-heading h2 span {
+    color: #ff4f81;
+}
+
+
+.message-heading p {
+    margin-top: 18px;
+
+    color: #958b98;
+
+    font-size: 14px;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* =====================================
+   PHONE AREA
+===================================== */
+
+.phone-area {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    min-height: 700px;
+
+    perspective: 1200px;
+}
+
+
+/* =====================================
+   IPHONE
+===================================== */
+
+.iphone {
+    position: relative;
+
+    width: 340px;
+    height: 680px;
+
+    opacity: 0;
+
+    transform:
+        translateY(150px)
+        rotateX(12deg)
+        rotateY(-8deg)
+        scale(0.9);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.3s cubic-bezier(.17,.67,.24,1.2);
+
+    filter:
+        drop-shadow(
+            0 40px 60px rgba(0, 0, 0, 0.6)
+        );
+}
+
+
+.message-phone-section.show .iphone {
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        rotateX(0)
+        rotateY(0)
+        scale(1);
+}
+
+
+/* =====================================
+   PHONE FRAME
+===================================== */
+
+.iphone-frame {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 8px;
+
+    border-radius: 48px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #3b3540,
+            #111014,
+            #403843
+        );
+
+    box-shadow:
+        inset 0 0 0 2px rgba(255,255,255,0.12),
+        0 0 0 1px rgba(255,255,255,0.08);
+}
+
+
+/* =====================================
+   SCREEN
+===================================== */
+
+.iphone-screen {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    border-radius: 40px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #130d17,
+            #09070c
+        );
+
+    color: white;
+}
+
+
+/* =====================================
+   DYNAMIC ISLAND
+===================================== */
+
+.dynamic-island {
+    position: absolute;
+
+    z-index: 20;
+
+    top: 12px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 105px;
+    height: 30px;
+
+    border-radius: 20px;
+
+    background: #050505;
+}
+
+.island-camera {
+    position: absolute;
+
+    right: 14px;
+    top: 9px;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: #101018;
+
+    box-shadow:
+        inset 0 0 4px #4d4d5c;
+}
+
+
+/* =====================================
+   STATUS BAR
+===================================== */
+
+.status-bar {
+    height: 48px;
+
+    padding: 16px 22px 0;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+.status-icons {
+    display: flex;
+
+    gap: 8px;
+
+    font-size: 8px;
+}
+
+
+/* =====================================
+   MESSAGE HEADER
+===================================== */
+
+.message-header {
+    height: 72px;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 18px;
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.07);
+}
+
+
+.back-arrow {
+    font-size: 34px;
+
+    color: #ff5a88;
+
+    margin-right: 10px;
+}
+
+
+.contact {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex: 1;
+}
+
+.contact-photo {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff5a88,
+            #ff8bac
+        );
+
+    color: white;
+
+    font-family: "Dancing Script", cursive;
+
+    font-size: 20px;
+}
+
+.contact strong {
+    display: block;
+
+    font-size: 13px;
+}
+
+.contact small {
+    display: block;
+
+    margin-top: 2px;
+
+    color: #88818b;
+
+    font-size: 9px;
+}
+
+.header-dot {
+    color: #8f8791;
+
+    font-size: 15px;
+}
+
+
+/* =====================================
+   CHAT
+===================================== */
+
+.chat-area {
+    height: calc(100% - 165px);
+
+    padding: 20px 14px;
+
+    overflow-y: auto;
+
+    scrollbar-width: none;
+}
+
+.chat-area::-webkit-scrollbar {
+    display: none;
+}
+
+
+.date-text {
+    margin: 5px auto 20px;
+
+    color: #77707b;
+
+    font-size: 9px;
+
+    text-align: center;
+
+    letter-spacing: 1px;
+}
+
+
+/* =====================================
+   MESSAGE BUBBLES
+===================================== */
+
+.message-bubble {
+    width: fit-content;
+
+    max-width: 78%;
+
+    padding: 10px 13px;
+
+    margin-bottom: 10px;
+
+    border-radius: 17px;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+.received {
+    background: #29222d;
+
+    color: #ddd6df;
+
+    border-bottom-left-radius: 5px;
+}
+
+.sent {
+    margin-left: auto;
+
+    background: #e93f70;
+
+    color: white;
+
+    border-bottom-right-radius: 5px;
+}
+
+
+/* =====================================
+   MESSAGE VIDEO
+===================================== */
+
+.message-video {
+    position: relative;
+
+    width: 100%;
+
+    margin: 14px 0;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: #151017;
+
+    box-shadow:
+        0 15px 30px rgba(0,0,0,0.25);
+}
+
+
+.message-video video {
+    display: block;
+
+    width: 100%;
+
+    height: 300px;
+
+    object-fit: cover;
+}
+
+
+/* PLAY BUTTON */
+
+.video-play-btn {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 62px;
+    height: 62px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #ff477b;
+
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(255, 60, 120, 0.35);
+
+    transition: 0.3s;
+}
+
+.video-play-btn:hover {
+    transform:
+        translate(-50%, -50%)
+        scale(1.1);
+}
+
+
+/* =====================================
+   FINAL MESSAGE
+===================================== */
+
+.final-message {
+    margin-top: 15px;
+
+    border:
+        1px solid rgba(255,80,130,0.12);
+
+    background:
+        rgba(255,70,120,0.08);
+
+    color: #ffb0c5;
+}
+
+
+/* =====================================
+   MESSAGE INPUT
+===================================== */
+
+.message-input {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 55px;
+
+    padding: 8px 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    background:
+        rgba(12, 9, 14, 0.95);
+
+    border-top:
+        1px solid rgba(255,255,255,0.06);
+}
+
+.message-input > span {
+    color: #ff5a88;
+
+    font-size: 18px;
+}
+
+.fake-input {
+    flex: 1;
+
+    height: 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    padding-left: 13px;
+
+    border-radius: 20px;
+
+    background: #211a24;
+
+    color: #716974;
+
+    font-size: 10px;
+}
+
+
+/* =====================================
+   BOTTOM TEXT
+===================================== */
+
+.message-bottom {
+    margin-top: 50px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 18px;
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    transition: 1s ease;
+}
+
+.message-phone-section.show .message-bottom {
+    opacity: 1;
+
+    transform: translateY(0);
+
+    transition-delay: 0.8s;
+}
+
+.message-bottom span {
+    color: #ff4f81;
+
+    font-size: 18px;
+}
+
+.message-bottom p {
+    margin: 0;
+
+    color: #857b88;
+
+    font-size: 12px;
+}
+
+
+/* =====================================
+   PHONE BUTTONS
+===================================== */
+
+.iphone-button {
+    position: absolute;
+
+    width: 4px;
+
+    border-radius: 5px;
+
+    background: #29242c;
+}
+
+.button-one {
+    left: -3px;
+    top: 145px;
+
+    height: 45px;
+}
+
+.button-two {
+    left: -3px;
+    top: 210px;
+
+    height: 65px;
+}
+
+.button-three {
+    right: -3px;
+    top: 180px;
+
+    height: 80px;
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .message-phone-section {
+        padding:
+            90px 12px 80px;
+    }
+
+    .message-heading {
+        margin-bottom: 40px;
+    }
+
+    .message-heading h2 {
+        font-size: 48px;
+    }
+
+    .message-heading p {
+        padding: 0 20px;
+
+        font-size: 12px;
+
+        line-height: 1.7;
+    }
+
+    .phone-area {
+        min-height: auto;
+
+        padding: 20px 0;
+    }
+
+    .iphone {
+        width: 300px;
+        height: 610px;
+    }
+
+    .message-video video {
+        height: 270px;
+    }
+
+    .message-bottom {
+        margin-top: 35px;
+    }
+
+}
+.video-play-btn {
+    display: none !important;
+}
